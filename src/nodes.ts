@@ -1,46 +1,27 @@
 import { Node } from 'pocketflow'
 import { callLlm } from './utils/callLlm'
-import { QASharedStore } from './types'
-import PromptSync from 'prompt-sync'
+import { SharedStore } from './types'
 
-const prompt = PromptSync()
+export class SummariseFileNode extends Node<SharedStore> {
+  async prep(shared: SharedStore): Promise<string> {
+    // Read text from shared
+    return shared.text || ''
+  }
 
-export class GetQuestionNode extends Node<QASharedStore> {
-  async exec(): Promise<string> {
-    // Get question directly from user input
-    const userQuestion = prompt('Enter your question: ') || ''
-    return userQuestion
+  async exec(text: string): Promise<string> {
+    // Call LLM to summarize the text
+    const prompt = `Please summarize the following text concisely:\n\n${text}`
+
+    return await callLlm(prompt)
   }
 
   async post(
-    shared: QASharedStore,
+    shared: SharedStore,
     _: unknown,
     execRes: string,
   ): Promise<string | undefined> {
-    // Store the user's question
-    shared.question = execRes
-    return 'default' // Go to the next node
-  }
-}
-
-export class AnswerNode extends Node<QASharedStore> {
-  async prep(shared: QASharedStore): Promise<string> {
-    // Read question from shared
-    return shared.question || ''
-  }
-
-  async exec(question: string): Promise<string> {
-    // Call LLM to get the answer
-    return await callLlm(question)
-  }
-
-  async post(
-    shared: QASharedStore,
-    _: unknown,
-    execRes: string,
-  ): Promise<string | undefined> {
-    // Store the answer in shared
-    shared.answer = execRes
-    return undefined
+    // Store the summary in shared
+    shared.summary = execRes
+    return 'next'
   }
 }

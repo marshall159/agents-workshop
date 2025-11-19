@@ -1,4 +1,4 @@
-export interface QASharedStore {
-  question?: string
-  answer?: string
+export interface SharedStore {
+  text?: string
+  summary?: string
 }

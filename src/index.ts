@@ -1,19 +1,18 @@
 import 'dotenv/config'
-import { createQaFlow } from './flow'
-import { QASharedStore } from './types'
+import { SummariseFileNode } from './nodes'
+import { SharedStore } from './types'
 
 // Example main function
 async function main(): Promise<void> {
-  const shared: QASharedStore = {
-    question: undefined, // Will be populated by GetQuestionNode from user input
-    answer: undefined, // Will be populated by AnswerNode
+  const shared: SharedStore = {
+    text: 'PocketFlow is a powerful framework for building AI-driven workflows. It allows developers to create complex flows by connecting various nodes that perform specific tasks. With PocketFlow, you can easily integrate large language models, manage shared state, and orchestrate multi-step processes to automate tasks and enhance applications.',
   }
 
-  // Create the flow and run it
-  const qaFlow = createQaFlow()
-  await qaFlow.run(shared)
-  console.log(`Question: ${shared.question}`)
-  console.log(`Answer: ${shared.answer}`)
+  const summariseNode = new SummariseFileNode()
+
+  await summariseNode.run(shared)
+
+  console.log('Summary:', shared.summary)
 }
 
 // Run the main function
