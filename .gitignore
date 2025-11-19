@@ -47,6 +47,10 @@ web_modules/
 # TypeScript cache
 *.tsbuildinfo
 
+# TypeScript declaration files (when not explicitly generated)
+src/**/*.d.ts
+*.d.mts
+
 # Optional npm cache directory
 .npm
 
