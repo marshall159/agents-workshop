@@ -15,6 +15,11 @@ export class SummariseFileNode extends Node<SharedStore> {
     return await callLlm(prompt)
   }
 
+  async execFallback(error: Error): Promise<string> {
+    console.error('Error during summarisation:', error.message)
+    return 'Sorry, summarising failed'
+  }
+
   async post(
     shared: SharedStore,
     _: unknown,
