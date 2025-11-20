@@ -2,22 +2,22 @@ import { Node } from 'pocketflow'
 import { callLlm } from './utils/callLlm'
 import { SharedStore } from './types'
 
-export class SummariseFileNode extends Node<SharedStore> {
+export class SentimentAnalyserNode extends Node<SharedStore> {
   async prep(shared: SharedStore): Promise<string> {
-    // Read text from shared
-    return shared.text || ''
+    // Read review from shared
+    return shared.review || ''
   }
 
-  async exec(text: string): Promise<string> {
-    // Call LLM to summarize the text
-    const prompt = `Please summarize the following text concisely:\n\n${text}`
+  async exec(review: string): Promise<string> {
+    // Call LLM to analyze sentiment
+    const prompt = `Analyse the sentiment of the following review and respond with ONLY one word: Positive, Negative, or Neutral.\n\nReview: ${review}`
 
     return await callLlm(prompt)
   }
 
   async execFallback(error: Error): Promise<string> {
-    console.error('Error during summarisation:', error.message)
-    return 'Sorry, summarising failed'
+    console.error('Error during sentiment analysis:', error.message)
+    return 'Error'
   }
 
   async post(
@@ -25,8 +25,8 @@ export class SummariseFileNode extends Node<SharedStore> {
     _: unknown,
     execRes: string,
   ): Promise<string | undefined> {
-    // Store the summary in shared
-    shared.summary = execRes
+    // Store the sentiment in shared
+    shared.sentiment = execRes.trim()
     return 'next'
   }
 }

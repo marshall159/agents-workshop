@@ -1,4 +1,4 @@
 export interface SharedStore {
-  text?: string
-  summary?: string
+  review?: string
+  sentiment?: string
 }
