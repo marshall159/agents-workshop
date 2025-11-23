@@ -9,16 +9,12 @@ async function main(): Promise<void> {
   }
 
   // Create the workflow nodes
-  const outlineNode = new GenerateOutlineNode()
-  const writeNode = new WriteContentNode()
-  const styleNode = new ApplyStyleNode()
+ 
 
   // Chain them together
-  outlineNode.next(writeNode).next(styleNode)
 
   // Create and run the flow
-  const flow = new Flow(outlineNode)
-  await flow.run(shared)
+  
 
   console.log('\n✅ Article generation complete!')
 }
