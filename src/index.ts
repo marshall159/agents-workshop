@@ -10,15 +10,9 @@ async function main(): Promise<void> {
   const resumeText = readFileSync(join(__dirname, 'resume.txt'), 'utf-8')
   
   const shared: SharedStore = {
-    resume_text: resumeText,
   }
 
   const parserNode = new ResumeParserNode()
-  const flow = new Flow(parserNode)
-
-  await flow.run(shared)
-
-  console.log('Parsed Data:', shared.structured_data)
 }
 
 // Run the main function
