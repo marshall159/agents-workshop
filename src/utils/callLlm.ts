@@ -1,7 +1,9 @@
 import { OpenAI } from 'openai'
 import 'dotenv/config'
 
-export async function callLlm(prompt: string): Promise<string> {
+export async function callLlm(
+  messages: Array<{ role: string; content: string }>,
+): Promise<string> {
   const apiKey = process.env.OPENAI_API_KEY
 
   if (!apiKey) {
@@ -11,7 +13,7 @@ export async function callLlm(prompt: string): Promise<string> {
   const client = new OpenAI({ apiKey })
   const r = await client.chat.completions.create({
     model: 'gpt-4o',
-    messages: [{ role: 'user', content: prompt }],
+    messages: messages as any,
   })
   return r.choices[0].message.content || ''
 }

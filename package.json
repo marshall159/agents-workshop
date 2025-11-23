@@ -18,12 +18,14 @@
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^18.16.0",
+    "@types/prompt-sync": "^4.2.3",
     "ts-node": "^10.9.2",
     "typescript": "^5.8.2"
   },
   "dependencies": {
     "dotenv": "^16.4.7",
     "openai": "^4.90.0",
-    "pocketflow": "^1.0.4"
+    "pocketflow": "^1.0.4",
+    "prompt-sync": "^4.2.0"
   }
 }

@@ -1,4 +1,3 @@
 export interface SharedStore {
-  review?: string
-  sentiment?: string
+  messages?: Array<{ role: string; content: string }>
 }
