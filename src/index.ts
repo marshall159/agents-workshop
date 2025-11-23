@@ -1,19 +1,24 @@
 import 'dotenv/config'
-import { SentimentAnalyserNode } from './nodes'
+import { Flow } from 'pocketflow'
+import { ResumeParserNode } from './nodes'
 import { SharedStore } from './types'
+import { readFileSync } from 'fs'
+import { join } from 'path'
 
 // Example main function
 async function main(): Promise<void> {
+  const resumeText = readFileSync(join(__dirname, 'resume.txt'), 'utf-8')
+  
   const shared: SharedStore = {
-    review: 'The product arrived quickly, but the color was wrong and the quality feels cheap.',
+    resume_text: resumeText,
   }
 
-  const sentimentNode = new SentimentAnalyserNode()
+  const parserNode = new ResumeParserNode()
+  const flow = new Flow(parserNode)
 
-  await sentimentNode.run(shared)
+  await flow.run(shared)
 
-  console.log('Review:', shared.review)
-  console.log('Sentiment:', shared.sentiment)
+  console.log('Parsed Data:', shared.structured_data)
 }
 
 // Run the main function
