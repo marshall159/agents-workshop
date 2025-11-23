@@ -1,4 +1,8 @@
 export interface SharedStore {
-  review?: string
-  sentiment?: string
+  topic?: string
+  sections?: string[]
+  outline?: string
+  section_contents?: Record<string, string>
+  draft?: string
+  final_article?: string
 }

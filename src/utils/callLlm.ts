@@ -10,7 +10,7 @@ export async function callLlm(prompt: string): Promise<string> {
 
   const client = new OpenAI({ apiKey })
   const r = await client.chat.completions.create({
-    model: 'gpt-4o',
+    model: 'gpt-5-nano',
     messages: [{ role: 'user', content: prompt }],
   })
   return r.choices[0].message.content || ''

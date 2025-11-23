@@ -1,20 +1,26 @@
 import 'dotenv/config'
-import { SentimentAnalyserNode } from './nodes'
+import { Flow } from 'pocketflow'
+import { GenerateOutlineNode, WriteContentNode, ApplyStyleNode } from './nodes'
 import { SharedStore } from './types'
 
-// Example main function
 async function main(): Promise<void> {
   const shared: SharedStore = {
-    review: 'The product arrived quickly, but the color was wrong and the quality feels cheap.',
+    topic: 'AI safety',
   }
 
-  const sentimentNode = new SentimentAnalyserNode()
+  // Create the workflow nodes
+  const outlineNode = new GenerateOutlineNode()
+  const writeNode = new WriteContentNode()
+  const styleNode = new ApplyStyleNode()
 
-  await sentimentNode.run(shared)
+  // Chain them together
+  outlineNode.next(writeNode).next(styleNode)
 
-  console.log('Review:', shared.review)
-  console.log('Sentiment:', shared.sentiment)
+  // Create and run the flow
+  const flow = new Flow(outlineNode)
+  await flow.run(shared)
+
+  console.log('\n✅ Article generation complete!')
 }
 
-// Run the main function
 main().catch(console.error)
