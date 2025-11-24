@@ -1,15 +1,14 @@
-export interface Experience {
-  title: string
-  company: string
-}
-
-export interface StructuredResumeData {
-  name: string
-  email: string
-  experience: Experience[]
+export interface Decision {
+  thinking: string
+  action: 'search' | 'answer'
+  reason: string
+  answer?: string
+  search_query?: string
 }
 
 export interface SharedStore {
-  resume_text?: string
-  structured_data?: StructuredResumeData
+  question?: string
+  context?: string
+  search_query?: string
+  answer?: string
 }
