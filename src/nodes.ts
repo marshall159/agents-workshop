@@ -4,58 +4,16 @@ import { SharedStore, Decision } from './types'
 
 export class DecideActionNode extends Node<SharedStore> {
   async prep(shared: SharedStore): Promise<[string, string]> {
-    const context = shared.context || 'No previous search'
-    const question = shared.question || ''
-    return [question, context]
+    // TODO: Get the question and context from shared state
+    // Return them as a tuple
+    throw new Error('Not implemented')
   }
 
   async exec(inputs: [string, string]): Promise<Decision> {
-    const [question, context] = inputs
-
-    console.log('🤔 Agent deciding what to do next...')
-
-    const prompt = `### CONTEXT
-You are a research assistant that can search the web.
-Question: ${question}
-Previous Research: ${context}
-
-### ACTION SPACE
-[1] search
-  Description: Look up more information on the web
-  Parameters:
-    - query (str): What to search for
-
-[2] answer
-  Description: Answer the question with current knowledge
-  Parameters:
-    - answer (str): Final answer to the question
-
-## NEXT ACTION
-Decide the next action based on the context and available actions.
-Return your response in JSON format:
-
-{
-  "thinking": "<your step-by-step reasoning process>",
-  "action": "search" or "answer",
-  "reason": "<why you chose this action>",
-  "answer": "<if action is answer>",
-  "search_query": "<specific search query if action is search>"
-}
-
-Output only the JSON object:`
-
-    const response = await callLlm(prompt)
-
-    // Extract JSON from response
-    let jsonStr = response.trim()
-    if (jsonStr.includes('```json')) {
-      jsonStr = jsonStr.split('```json')[1].split('```')[0].trim()
-    } else if (jsonStr.includes('```')) {
-      jsonStr = jsonStr.split('```')[1].split('```')[0].trim()
-    }
-
-    const decision = JSON.parse(jsonStr) as Decision
-    return decision
+    // TODO: Call the LLM to decide whether to search or answer
+    // Create a prompt that explains the options and context
+    // Parse the JSON response into a Decision object
+    throw new Error('Not implemented')
   }
 
   async post(
@@ -63,27 +21,21 @@ Output only the JSON object:`
     _prep_res: [string, string],
     exec_res: Decision,
   ): Promise<string | undefined> {
-    if (exec_res.action === 'search') {
-      shared.search_query = exec_res.search_query
-      console.log(`🔍 Agent decided to search for: ${exec_res.search_query}`)
-    } else {
-      shared.context = exec_res.answer
-      console.log('💡 Agent decided to answer the question')
-    }
-
-    return exec_res.action
+    // TODO: Store the search_query or answer in shared state
+    // Return the action ('search' or 'answer') to route to the next node
+    throw new Error('Not implemented')
   }
 }
 
 export class SearchWebNode extends Node<SharedStore> {
   async prep(shared: SharedStore): Promise<string> {
-    return shared.search_query || ''
+    // TODO: Get the search query from shared state
+    throw new Error('Not implemented')
   }
 
   async exec(search_query: string): Promise<string> {
-    console.log(`🌐 Searching the web for: ${search_query}`)
-    const results = await searchWeb(search_query)
-    return results
+    // TODO: Call searchWeb() and return the results
+    throw new Error('Not implemented')
   }
 
   async post(
@@ -91,36 +43,21 @@ export class SearchWebNode extends Node<SharedStore> {
     _prep_res: string,
     exec_res: string,
   ): Promise<string | undefined> {
-    const previous = shared.context || ''
-    shared.context =
-      previous + '\n\nSEARCH: ' + shared.search_query + '\nRESULTS: ' + exec_res
-
-    console.log('📚 Found information, analyzing results...')
-
-    return 'decide'
+    // TODO: Add the search results to the context in shared state
+    // Return 'decide' to go back to the DecideActionNode
+    throw new Error('Not implemented')
   }
 }
 
 export class AnswerQuestionNode extends Node<SharedStore> {
   async prep(shared: SharedStore): Promise<[string, string]> {
-    return [shared.question || '', shared.context || '']
+    // TODO: Get the question and context from shared state
+    throw new Error('Not implemented')
   }
 
   async exec(inputs: [string, string]): Promise<string> {
-    const [question, context] = inputs
-
-    console.log('✍️ Crafting final answer...')
-
-    const prompt = `### CONTEXT
-Based on the following information, answer the question.
-Question: ${question}
-Research: ${context}
-
-## YOUR ANSWER:
-Provide a comprehensive answer using the research results.`
-
-    const answer = await callLlm(prompt)
-    return answer
+    // TODO: Call the LLM to generate a final answer using the context
+    throw new Error('Not implemented')
   }
 
   async post(
@@ -128,10 +65,8 @@ Provide a comprehensive answer using the research results.`
     _prep_res: [string, string],
     exec_res: string,
   ): Promise<string | undefined> {
-    shared.answer = exec_res
-
-    console.log('✅ Answer generated successfully')
-
-    return 'done'
+    // TODO: Store the final answer in shared state
+    // Return 'done' or undefined to end the flow
+    throw new Error('Not implemented')
   }
 }
